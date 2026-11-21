@@ -1,0 +1,4 @@
+.env
+database/*.sqlite
+img/galeria/*
+!img/galeria/.gitkeep

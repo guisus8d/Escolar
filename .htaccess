@@ -1,0 +1,16 @@
+# Escolar: la raíz del hosting (htdocs) sirve el sitio desde public/
+Options -Indexes
+RewriteEngine On
+
+# Solo se exponen las imágenes del logo y de la galería
+RewriteRule ^img/(logo|galeria)/[^/]+\.(jpe?g|png|webp|gif|svg)$ - [L,NC]
+RewriteRule ^img(/|$) - [F,L]
+
+# Carpetas internas, archivos ocultos y de configuración: prohibidos
+RewriteRule ^(app|database|bin|routes)(/|$) - [F,L]
+RewriteRule ^(README\.md|router\.php|GUIA-INFINITYFREE\.md)$ - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+# Todo lo demás lo atiende public/ (su propio .htaccess manda a index.php)
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

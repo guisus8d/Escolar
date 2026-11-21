@@ -1,0 +1,5 @@
+.git
+.env
+database/test.sqlite
+img/galeria/*
+!img/galeria/.gitkeep
