@@ -35,17 +35,22 @@ final class AdminEventosController extends Controller
     {
         $data = $this->collect();
         $this->check($data, '/admin/eventos/crear');
-        Evento::crear($this->clean($data), (int) Auth::user()['id']);
+        $clean = $this->clean($data);
+        $clean['imagen'] = $this->subirImagen($data['titulo']);
+        Evento::crear($clean, (int) Auth::user()['id']);
         $this->ok('Evento creado.');
         $this->redirect('/admin/eventos');
     }
 
     public function update(int $id): void
     {
-        $this->findOrFail($id);
+        $actual = $this->findOrFail($id);
         $data = $this->collect();
         $this->check($data, "/admin/eventos/$id/editar");
-        Evento::actualizar($id, $this->clean($data));
+        $clean = $this->clean($data);
+        $nueva = $this->subirImagen($data['titulo']);
+        $clean['imagen'] = $nueva ?? ($this->flag('quitar_imagen') ? null : ($actual['imagen'] ?? null));
+        Evento::actualizar($id, $clean);
         $this->ok('Evento actualizado.');
         $this->redirect('/admin/eventos');
     }
@@ -64,6 +69,23 @@ final class AdminEventosController extends Controller
         Evento::eliminar($id);
         $this->ok('Evento eliminado.');
         $this->redirect('/admin/eventos');
+    }
+
+    /** Sube la imagen opcional del evento y la registra también en la galería. */
+    private function subirImagen(string $titulo): ?string
+    {
+        $file = isset($_FILES['imagen']) ? $_FILES['imagen'] : null;
+        if (!$file || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        try {
+            $name = ImageUploader::save($file);
+        } catch (RuntimeException $e) {
+            Flash::set('error', 'Imagen del evento: ' . $e->getMessage());
+            return null;
+        }
+        Galeria::crear($name, mb_substr($titulo, 0, 150), (int) Auth::user()['id']);
+        return $name;
     }
 
     private function findOrFail(int $id): array

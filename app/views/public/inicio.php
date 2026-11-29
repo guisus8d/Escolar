@@ -35,15 +35,6 @@ $direccion = trim(site('direccion') . ', ' . site('colonia') . ', ' . site('loca
                 <a class="btn btn-light" href="<?= e(url('/nosotros')) ?>">Conoce la escuela</a>
             </div>
         </div>
-        <div class="hero-art">
-            <div class="hero-logo">
-                <?php if ($logo): ?>
-                    <img src="<?= e($logo) ?>" alt="Logotipo de <?= e(site('nombre_escuela')) ?>">
-                <?php else: ?>
-                    <?= icon('school', 'icon icon-xl') ?>
-                <?php endif; ?>
-            </div>
-        </div>
     </div>
 </section>
 

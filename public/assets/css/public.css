@@ -27,12 +27,12 @@ body.public h1, body.public h2 { font-family: var(--font-display); font-weight: 
 .hero-bg span { position: absolute; border-radius: 50%; opacity: .16; }
 .hero-bg span:nth-child(1) { width: 360px; height: 360px; right: -90px; top: -120px; background: var(--sun); }
 .hero-bg span:nth-child(2) { width: 220px; height: 220px; left: -70px; bottom: -90px; background: var(--blue-soft); }
-.hero-bg span:nth-child(3) { width: 90px; height: 90px; left: 46%; top: 14%; border: 12px solid var(--sun); background: none; opacity: .3; }
+.hero-bg span:nth-child(3) { width: 90px; height: 90px; right: 12%; top: 22%; border: 12px solid var(--sun); background: none; opacity: .3; }
 .hero::after, .page-hero::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 46px; background: var(--paper); clip-path: ellipse(75% 100% at 50% 100%); }
 .hero h1, .page-hero h1 { color: var(--white); }
 
 .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4.5rem, 9vw, 6.5rem); }
-.hero-inner { position: relative; display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr; align-items: center; }
+.hero-inner { position: relative; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 860px); align-items: center; }
 .hero h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.1; margin-bottom: .8rem; }
 .eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); padding: .3rem .9rem; border-radius: 999px; font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sun); margin-bottom: 1rem; }
 .hero-lema { font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--sun); margin-bottom: 1.2rem; }
@@ -256,3 +256,6 @@ body.public h1, body.public h2 { font-family: var(--font-display); font-weight: 
     .gallery figure:nth-child(6n+1) { grid-column: span 2; grid-row: span 1; }
     .lb-prev, .lb-next { top: auto; bottom: 1rem; }
 }
+
+.event-img { display: block; margin-bottom: .6rem; }
+.event-img img { width: 100%; max-height: 190px; object-fit: cover; border-radius: 12px; }

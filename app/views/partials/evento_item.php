@@ -7,6 +7,7 @@ $t = strtotime($ev['fecha_inicio']);
         <span><?= e(mb_substr(MESES_ES[(int) date('n', $t)], 0, 3)) ?></span>
     </div>
     <div class="event-body">
+        <?php if (!empty($ev['imagen'])): ?><a href="<?= e(img_url('galeria/' . $ev['imagen'])) ?>" class="event-img" target="_blank" rel="noopener"><img src="<?= e(img_url('galeria/' . $ev['imagen'])) ?>" alt="<?= e($ev['titulo']) ?>" loading="lazy"></a><?php endif; ?>
         <strong><?= e($ev['titulo']) ?></strong>
         <small>
             <?= e(fecha_es($ev['fecha_inicio'])) ?>
