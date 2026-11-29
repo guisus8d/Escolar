@@ -5,15 +5,15 @@ partial('page_hero', ['titulo' => 'Instalaciones', 'subtitulo' => 'Conoce los es
 <section class="section">
     <div class="container">
         <?php if ($fotos): ?>
-            <div class="gallery">
-                <?php foreach ($fotos as $f): $src = img_url('galeria/' . $f['archivo']); $alt = $f['titulo'] ?: 'Fotografía de las instalaciones'; ?>
+            <p class="gallery-count" data-reveal><?= icon('image') ?> <?= count($fotos) ?> fotografía<?= count($fotos) === 1 ? '' : 's' ?> · toca una imagen para verla en grande</p>
+            <div class="gallery" data-gallery>
+                <?php foreach ($fotos as $i => $f): $src = img_url('galeria/' . $f['archivo']); $alt = $f['titulo'] ?: 'Fotografía de las instalaciones'; ?>
                     <figure data-reveal>
-                        <a href="<?= e($src) ?>" data-lightbox="<?= e($f['titulo'] ?? '') ?>">
+                        <a href="<?= e($src) ?>" data-caption="<?= e(trim(($f['titulo'] ?? '') . ' — ' . ($f['descripcion'] ?? ''), ' —')) ?>" aria-label="Ampliar: <?= e($alt) ?>">
                             <img src="<?= e($src) ?>" alt="<?= e($alt) ?>" loading="lazy">
+                            <span class="g-zoom" aria-hidden="true"><?= icon('zoom') ?></span>
+                            <?php if ($f['titulo']): ?><span class="g-title"><?= e($f['titulo']) ?></span><?php endif; ?>
                         </a>
-                        <?php if ($f['titulo'] || $f['descripcion']): ?>
-                            <figcaption><strong><?= e($f['titulo']) ?></strong> <?= e($f['descripcion']) ?></figcaption>
-                        <?php endif; ?>
                     </figure>
                 <?php endforeach; ?>
             </div>
